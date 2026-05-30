@@ -1,0 +1,69 @@
+/* ============================================================
+   Freedom Trans USA — shared site styles (all pages)
+   ============================================================ */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body { font-family: var(--font-body); -webkit-font-smoothing: antialiased; color: var(--fg1); overflow-x: hidden; }
+img { display: block; }
+button { font-family: inherit; }
+a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--red); color: #fff; }
+
+@keyframes ftFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ftPulse { 0%,100% { opacity: .92; transform: scale(1); } 50% { opacity: .5; transform: scale(1.22); } }
+@keyframes ftDash { to { stroke-dashoffset: -240; } }
+@keyframes ftDropIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.ft-hub-pulse { animation: ftPulse 2.8s var(--ease) infinite; }
+.ft-lane { animation: ftDash 6s linear infinite; }
+.ft-ind-card:hover .ft-ind-img { transform: scale(1.06); }
+.ft-carrier-img img { transition: transform 700ms var(--ease); }
+.ft-carrier:hover .ft-carrier-img img { transform: scale(1.04); }
+.ft-dual:hover .ft-dual-img { transform: scale(1.05); }
+.ft-news-card:hover .ft-news-img { transform: scale(1.05); }
+
+/* ---- mega-menu ---- */
+.ft-megapanel {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: #fff; color: var(--navy);
+  box-shadow: var(--shadow-lg); border-top: 3px solid var(--gold);
+  animation: ftDropIn 200ms var(--ease);
+}
+.ft-navitem > a { position: relative; }
+.ft-navitem .ft-navunderline { position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--gold); transition: width var(--dur) var(--ease); }
+.ft-navitem:hover .ft-navunderline { width: 100%; }
+.ft-mega-link { transition: color var(--dur), background var(--dur); border-radius: var(--r-xs); }
+.ft-mega-link:hover { color: var(--red) !important; }
+.ft-mega-link:hover .ft-mega-ic { color: var(--red) !important; }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1024px) {
+  .ft-grid-4 { grid-template-columns: repeat(2,1fr) !important; }
+  .ft-cov-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+@media (max-width: 920px) {
+  .ft-grid-3 { grid-template-columns: repeat(2,1fr) !important; }
+  .ft-grid-2 { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .ft-hero-split { grid-template-columns: 1fr !important; }
+  .ft-hero-split-text { padding-bottom: 60px !important; }
+  .ft-hero-split-img { min-height: 320px !important; order: 2; }
+  .ft-carrier { grid-template-columns: 1fr !important; }
+  .ft-carrier-img { min-height: 280px !important; }
+  .ft-foot-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 860px) {
+  .ft-nav-desktop { display: none !important; }
+  .ft-burger { display: flex !important; }
+  .ft-mobile-sheet { display: block !important; }
+  .ft-util-hide { display: none !important; }
+  .ft-hero-pad { padding-top: 150px !important; padding-bottom: 84px !important; }
+  .ft-banner-pad { padding-top: 150px !important; }
+}
+@media (max-width: 560px) {
+  .ft-grid-3 { grid-template-columns: 1fr !important; }
+  .ft-grid-4 { grid-template-columns: repeat(2,1fr) !important; }
+  .ft-foot-grid { grid-template-columns: 1fr !important; }
+  .ft-form-grid { grid-template-columns: 1fr !important; }
+  .ft-perks { grid-template-columns: 1fr !important; }
+  .ft-quickquote { flex-direction: column; align-items: stretch; }
+}

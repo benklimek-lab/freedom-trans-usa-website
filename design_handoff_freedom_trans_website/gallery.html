@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Freedom Trans USA — Page Gallery (design reference)</title>
+<style>
+  :root { --navy:#0B1F3A; --red:#CC0B18; --accent:#4E82C0; --line:#E2E8F0; --slate:#475569; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:#0B1F3A; color:#fff; }
+  header { padding: 34px 40px 26px; border-bottom: 3px solid var(--accent); }
+  header h1 { margin:0 0 6px; font-size: 26px; letter-spacing:-.01em; }
+  header p { margin:0; color:#AFC0D6; font-size:14.5px; max-width:760px; line-height:1.6; }
+  .note { margin-top:14px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:8px; padding:12px 16px; font-size:13.5px; color:#dbe6f3; max-width:760px; }
+  main { padding: 30px 40px 80px; }
+  .sec { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:700; margin: 34px 0 16px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(360px,1fr)); gap: 26px; }
+  .card { border:1px solid rgba(255,255,255,.12); border-radius:10px; overflow:hidden; background:#102a4d; }
+  .framewrap { position:relative; width:100%; height:248px; overflow:hidden; background:#fff; border-bottom:1px solid rgba(255,255,255,.12); }
+  .framewrap iframe { position:absolute; top:0; left:0; width:1280px; height:1000px; border:0; transform: scale(.28125); transform-origin: top left; pointer-events:none; }
+  .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#9fb0c6; font-size:13px; }
+  .meta { padding: 14px 16px 16px; }
+  .meta h3 { margin:0 0 4px; font-size:16px; }
+  .meta .route { font-family: ui-monospace, monospace; font-size:12px; color:var(--accent); }
+  .meta p { margin:8px 0 12px; font-size:13px; color:#c3d2e4; line-height:1.5; }
+  .meta a { display:inline-block; font-size:13px; font-weight:600; color:#fff; background:var(--red); text-decoration:none; padding:8px 14px; border-radius:5px; }
+  .meta a:hover { background:#A50914; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Freedom Trans USA — Page Gallery</h1>
+    <p>A live visual reference of every page in the design prototype. Each tile renders the real page (scaled). Click “Open full page” to view at full size. Use this alongside <strong>README.md</strong> and <strong>CLAUDE_CODE_PROMPT.md</strong> when rebuilding in production.</p>
+    <div class="note">Previews render lazily as you scroll (each page boots React). Give a tile a second to load. Photography, stats, and DOT/MC numbers are placeholders to be replaced before launch.</div>
+  </header>
+  <main id="main"></main>
+
+  <script>
+    const B = '../'; // pages live at project root, this file is in the handoff subfolder
+    const groups = [
+      ['Primary', [
+        ['index.html','/', 'Homepage','Emblem hero, trust bar, services, coverage map, brand banner, testimonials, final quote CTA.'],
+      ]],
+      ['Company', [
+        ['about.html','/about','About Us','Who we are + winged-logo emblem, stats, the Freedom difference.'],
+        ['history.html','/history','History','Founding-to-now timeline.'],
+        ['core-values.html','/core-values','Core Values','Six value cards + why-it-matters.'],
+        ['community.html','/community','Community','Giving-back program cards + stats.'],
+      ]],
+      ['Shippers & Services', [
+        ['shippers.html','/shippers','For Shippers','Mode + commodity link grids, performance stats.'],
+        ['technology.html','/technology','Technology','Visibility stack feature grid + integration split + brand banner.'],
+        ['quote.html','/quote','Request a Quote','Full quote request form + assurances.'],
+        ['ship/food-beverage.html','/ship/[slug]','Leaf: Commodity','Example commodity page (Food & Beverage) — 8 share this template.'],
+        ['mode/refrigerated.html','/mode/[slug]','Leaf: Mode','Example mode page (Refrigerated) — 8 share this template.'],
+      ]],
+      ['Carriers & Drivers', [
+        ['carriers.html','/carriers','For Carriers','Why-haul + 3-step setup + brand banner.'],
+        ['drivers.html','/drivers','Drivers','Pay/home-time stats, why-stay grid, requirements, brand banner.'],
+        ['driver-application.html','/drivers/apply','Driver Application','Working application form (multi-field) with success state.'],
+        ['careers.html','/careers','Careers','Why-Freedom + open roles list.'],
+      ]],
+      ['News & Contact', [
+        ['news.html','/news','News & Insights','Featured article + card grid.'],
+        ['contact.html','/contact','Contact','Contact form + company info rows.'],
+      ]],
+    ];
+
+    const main = document.getElementById('main');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          const f = e.target.querySelector('iframe[data-src]');
+          if(f){ f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '300px' });
+
+    groups.forEach(([label, items])=>{
+      const h = document.createElement('div'); h.className='sec'; h.textContent=label; main.appendChild(h);
+      const g = document.createElement('div'); g.className='grid';
+      items.forEach(([file, route, title, desc])=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="framewrap">
+            <div class="ph">Loading preview…</div>
+            <iframe data-src="${B+file}" loading="lazy" title="${title}"></iframe>
+          </div>
+          <div class="meta">
+            <h3>${title}</h3>
+            <div class="route">${route}</div>
+            <p>${desc}</p>
+            <a href="${B+file}" target="_blank" rel="noopener">Open full page ↗</a>
+          </div>`;
+        g.appendChild(card);
+        io.observe(card);
+      });
+      main.appendChild(g);
+    });
+  </script>
+</body>
+</html>
