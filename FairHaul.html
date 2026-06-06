@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FairHaul — Rate Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sans: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --bg: #0A1521;
+    --bg2: #0E1C2B;
+    --surface: #122334;
+    --surface-2: #16293C;
+    --line: rgba(255,255,255,0.085);
+    --txt: #EAF1F8;
+    --txt-dim: #93A7BC;
+    --txt-faint: #5E7286;
+    --blue: #2E90FA;
+    --blue-glow: rgba(46,144,250,0.20);
+    --green: #28C485;
+    --green-glow: rgba(40,196,133,0.18);
+    --red: #FF5A5F;
+    --red-glow: rgba(255,90,95,0.18);
+    --amber: #FFB020;
+    --amber-glow: rgba(255,176,32,0.18);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    font-family: var(--sans);
+    background:
+      radial-gradient(1100px 700px at 50% -10%, #0c1a28 0%, #060b12 55%, #04080d 100%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* slim scrollbars inside the phone */
+  .fh-root *::-webkit-scrollbar { width: 0; height: 0; }
+  .fh-root * { scrollbar-width: none; }
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    background: var(--surface-2); border-radius: 99px; height: 4px; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; border-radius: 99px;
+    background: #fff; border: 3px solid var(--blue);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4); margin-top: -1px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 16px; height: 16px; border-radius: 99px;
+    background: #fff; border: 3px solid var(--blue); box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  button { font-family: var(--sans); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="fairhaul/engine.jsx"></script>
+<script type="text/babel" src="fairhaul/components.jsx"></script>
+<script type="text/babel" src="fairhaul/screens.jsx"></script>
+<script type="text/babel" src="fairhaul/frames/ios-frame.jsx"></script>
+<script type="text/babel" src="fairhaul/tweaks-panel.jsx"></script>
+<script type="text/babel" src="fairhaul/app.jsx"></script>
+</body>
+</html>
